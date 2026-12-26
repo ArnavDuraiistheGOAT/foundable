@@ -45,7 +45,7 @@ async function fetchPublic(urlInput: string, accept = "text/html") {
 }
 
 async function fetchWebsite(url: string) {
-  const { response, finalUrl } = await fetchPublic(url);
+  let fetched;\n  try { fetched = await fetchPublic(url); } catch (error) {\n    const reason = error instanceof Error ? error.message : "The request failed.";\n    throw new Error("Foundable could not read your submitted website. " + reason + " Some sites block automated requests; try the public homepage URL.");\n  }\n  const { response, finalUrl } = fetched;
   const type = response.headers.get("content-type") || "";
   if (!type.toLowerCase().includes("text/html")) {
     throw new Error("That address did not return a readable HTML webpage. Enter the public homepage, not a PDF or file link.");
@@ -100,7 +100,7 @@ export async function POST(request: NextRequest) {
     }
     const query1 = `"${brand}" competitors alternatives`;
     const query2 = `${keywords.slice(0, 5).join(" ")} companies alternatives`;
-    const [first, second] = await Promise.all([search(query1), search(query2)]);
+    let first: Result[] = [];\n    let second: Result[] = [];\n    try {\n      [first, second] = await Promise.all([search(query1), search(query2)]);\n    } catch (error) {\n      const reason = error instanceof Error ? error.message : "Search request failed.";\n      throw new Error("Foundable successfully read your website, but its competitor-search provider is unavailable right now. " + reason + " Please retry shortly.");\n    }
     const ownHost = finalUrl.hostname.replace(/^www\./, "");
     const excluded = /duckduckgo|google\.|bing\.|facebook|instagram|linkedin|youtube|wikipedia|crunchbase|g2\.com|capterra|trustpilot|reddit|yelp|bbb\.org/i;
     const merged = [...first, ...second].filter(item => {
