@@ -2,14 +2,10 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Foundable Agent Hub",
-  description: "Connect your own AI agents and let Ted delegate work to the right specialist."
+  title: "Foundable Business Intelligence",
+  description: "An independent business intelligence prototype for customer insights, market research, and website reviews."
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return (
-    <html lang="en">
-      <body>{children}</body>
-    </html>
-  );
+  return <html lang="en"><body>{children}</body></html>;
 }
