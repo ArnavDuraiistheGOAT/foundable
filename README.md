@@ -1,17 +1,18 @@
-# Foundable Agent Hub — prototype
+# Foundable Business Intelligence
 
-An independent prototype exploring how a Foundable-style AI employee could delegate work to agents a user already owns.
+An independent prototype exploring a business intelligence workspace that turns customer feedback and market context into useful business insights.
 
-> This repository is an independent concept prototype. It is not affiliated with, endorsed by, or integrated with Foundable. The current app is a front-end demo: it does not contact external agents or execute real agent tasks.
+> This is an independent concept prototype. It is not affiliated with, endorsed by, or integrated with Foundable. It does not access Foundable's private systems.
 
-## What is included
+## Features
 
-- Agent registry UI with sample specialists.
-- Bring-your-own-agent registration form (MCP, OpenAI-compatible API, or custom API metadata).
-- Local browser persistence for custom agent metadata.
-- Simple capability-based task matcher.
-- Simulated task-run history.
-- Architecture and security notes for a production connector.
+- Business overview dashboard with customer sentiment and recurring feedback themes.
+- CSV import for customer reviews, survey responses, or feedback exports.
+- Lightweight keyword-based sentiment estimates and topic grouping.
+- Competitor comparison workspace with clearly labeled illustrative sample data.
+- Website review workflow that saves a URL but does not crawl it.
+- Executive report preview and Markdown export.
+- Editable business profile for the current browser session.
 
 ## Run locally
 
@@ -24,21 +25,24 @@ npm run dev
 
 Open http://localhost:3000.
 
-## Current limitations
+## Important prototype limitations
 
-- Sample agent metrics are illustrative, not measured.
-- “Run task” is a local simulation. It does not invoke the registered endpoint.
-- Custom agents are stored in the current browser's localStorage.
-- Endpoint URLs are metadata only; no network request is made.
-- Do not enter API keys or credentials. Secure server-side credential storage and real protocol adapters are not implemented.
+- Initial metrics, customer feedback, competitor names, competitor prices, and fit scores are illustrative sample data.
+- Imported CSV feedback is analyzed locally in the browser using simple keyword matching. This is not a trained sentiment model and can misclassify nuanced feedback.
+- The website page currently saves a URL only. It does not crawl pages, run performance checks, or assess accessibility.
+- Competitor information is not fetched from the internet and must not be treated as verified market research.
+- Business profile changes are held in component state and are not yet synced to a database.
+- No external business, analytics, or Foundable API is connected.
 
-## Production direction
+## Production roadmap
 
-1. Implement MCP and API adapters behind a server-side connector.
-2. Add authenticated agent ownership and encrypted credential storage.
-3. Add per-agent permission scopes, user approval for external actions, and audit logs.
-4. Add health checks, timeouts, retries, rate limits, and output validation.
-5. Replace demo matching with capability metadata plus task-specific evaluation.
-6. Integrate with Foundable only through an authorized API, MCP server, or partner integration. No private Foundable interface is assumed.
+1. Add authenticated workspaces and persistent business profiles.
+2. Build source-backed competitor research with citations, timestamps, and confidence indicators.
+3. Add a secure website crawler and browser-based performance/accessibility checks.
+4. Replace keyword sentiment with a tested NLP pipeline and human review controls.
+5. Add scheduled refreshes, report history, and team collaboration.
+6. Connect to Foundable only through an authorized API, MCP server, or partner integration.
 
-See [the connection contract](docs/agent-connection-contract.md) and [security design](docs/security.md).
+## Privacy
+
+CSV analysis runs in the browser in this prototype. The uploaded file is not sent to a server by this application. Do not upload sensitive customer information unless you have permission and an appropriate privacy process.
